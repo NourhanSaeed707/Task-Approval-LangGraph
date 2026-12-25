@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+dotenv.config();
 import { z } from "zod";
 
 const EnvSchema = z.object({
@@ -12,3 +13,11 @@ const parsed = EnvSchema.safeParse(process.env);
 if (!parsed.success) {
   throw new Error("Error while parsing env");
 }
+
+const raw = parsed.data;
+
+export const env = Object.freeze({
+  OPENAI_API_KEY: raw.OPENAI_API_KEY,
+  OPENAI_MODEL: raw.OPENAI_MODEL,
+  PORT: raw.PORT,
+});
