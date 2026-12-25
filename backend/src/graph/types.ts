@@ -5,7 +5,18 @@
 // done -> task is already exeucted and final result prepared.
 // cancelled -> in this case user rejected the flow, we stop gracefully.
 
-import {z} from 'zod';
+import { input, z } from "zod";
 
 export const ExecutionStatus = z.enum(["planned", "done", "cancelled"]);
-export type ExecutionStatus = z.infer<typeof ExecutionStatus>
+export type ExecutionStatus = z.infer<typeof ExecutionStatus>;
+
+export const StepResult = z.object({
+  steps: z.string(),
+});
+
+export const StateSchema = z.object({
+  input: z.string().min(5, "input is required"),
+  steps: z.array(z.string()).optional(),
+  approved: z.boolean().optional(),
+  results: z.array,
+});
