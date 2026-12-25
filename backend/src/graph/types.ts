@@ -23,3 +23,12 @@ export const StateSchema = z.object({
   status: ExecutionStatus.optional(),
   message: z.string().optional(),
 });
+
+export type State = z.infer<typeof StateSchema>;
+
+export function makeInitialState(input: string): State {
+  return {
+    input,
+    status: "planned",
+  };
+}
