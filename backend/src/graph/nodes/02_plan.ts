@@ -1,6 +1,6 @@
 import { ChatOpenAI } from "@langchain/openai";
-import { env } from "../../utils/env";
 import { z } from "zod";
+import { env } from "../../utils/env";
 import { State } from "../types";
 
 const PlanSchema = z.object({
@@ -11,7 +11,7 @@ const PlanSchema = z.object({
     .max(10),
 });
 
-type plan = z.infer<typeof PlanSchema>;
+type Plan = z.infer<typeof PlanSchema>;
 
 function makeModel() {
   return new ChatOpenAI({
@@ -51,6 +51,7 @@ export async function PlanNode(state: State): Promise<Partial<State>> {
       role: "system",
       content: SYSTEM,
     },
+
     {
       role: "human",
       content: userPrompt(state.input),
@@ -58,5 +59,6 @@ export async function PlanNode(state: State): Promise<Partial<State>> {
   ]);
 
   const steps = takeFirstN(plan.steps, 5);
+
   return { steps, status: "planned" };
 }
