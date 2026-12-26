@@ -1,0 +1,13 @@
+import type { State } from '../types';
+
+export async function ValidateNode(state: State) :Promise<Partial<State>> {
+    const raw = state.input ?? "";
+    const trimInput = raw.trim();
+
+    if(trimInput.length === 0) {
+        return {
+            status: "cancelled",
+            message: "Input is empty. Please provide a proper task to start"
+        }
+    }
+}
